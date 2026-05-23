@@ -1,0 +1,121 @@
+{
+  "schema": "https://aes-1.org/schemas/aes-1-certificate.schema.json",
+  "version": "0.1",
+  "certificateHash": "sha256-7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730",
+  "subject": {
+    "chain": "eip155:42161",
+    "contracts": [
+      {
+        "address": "0x0000000000000000000000000000000000000000",
+        "role": "settlement",
+        "verifiedSource": "https://example.org/repo/tag/v1.0.0",
+        "bytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000000",
+        "role": "registry",
+        "verifiedSource": "https://example.org/repo/tag/v1.0.0",
+        "bytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "deploymentTx": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "deployerAddress": "0x0000000000000000000000000000000000000000"
+  },
+  "tier": {
+    "level": "III",
+    "label": "Sovereign Enclave",
+    "jurisdiction": "XX"
+  },
+  "properties": {
+    "P1": {
+      "satisfied": true,
+      "method": "Bytecode inspection; proxy slot check (EIP-1967, EIP-1822, EIP-1167, ERC-2535)",
+      "notes": "Contracts deployed without proxy. No ERC-1967 implementation slot, no ERC-1822 proxiableUUID, no Diamond facets. No selfdestruct opcode in deployed bytecode.",
+      "artefactCid": "bafybeigfvyajt5b2qz7c4rcfqzfvbb7gtdgwiyo3lgwprtqekarcrxe2vy"
+    },
+    "P2": {
+      "satisfied": true,
+      "method": "Source code and ABI review; halt-trigger inspection per \u00a7 4.2.1",
+      "notes": "No discretionary onlyOwner, onlyAdmin, or equivalent modifier on any execution-critical function. Statutory halt mechanism present, conforming to \u00a7 4.2.1 constraints \u2014 see haltTriggers below. No selective suspension, no balance modification, no outcome alteration.",
+      "artefactCid": "bafybeigsdvjykfqr5dbynt7gqthnppmpaau22ttqzbgmwrnipxhsfa6h4q"
+    },
+    "P3": {
+      "satisfied": true,
+      "method": "Formal verification",
+      "notes": "Determinism property formally proven. Invariants discharged: same-input-same-output, no block-timestamp dependence on settlement outcome, no msg.sender dependence beyond participant-symmetric routing, no admin-modifiable state on execution paths.",
+      "artefactCid": "bafybeib6jrkrl5jpu5emrgyvg3rs6n2cjwgwgrgppjyzlsh5pksy7epfei"
+    },
+    "P4": {
+      "satisfied": true,
+      "method": "Interface and modifier inspection",
+      "notes": "All callable execution functions are external or public with no caller-class discrimination. Participation gated only by economic preconditions that any party may satisfy on identical terms.",
+      "artefactCid": "bafybeievvtgdpysrxgu56xj2vsulpv6thpalmgqmczyqilkbutmcz6cscy"
+    },
+    "P5": {
+      "satisfied": true,
+      "method": "Block explorer; verified source",
+      "notes": "All P1-P4 attestations are independently re-verifiable from public chain data alone. Source verified on the chain's block explorer. Deployment transaction, deployer address, and deployed bytecode hash all public.",
+      "artefactCid": "bafybeihazswvlhcdpyf73o3a4riamovwwlmvyc7iazjqyrwnkr5z7fmbqe"
+    }
+  },
+  "haltTriggers": [
+    {
+      "type": "court_order",
+      "evidence": "Final order of a court of competent jurisdiction. CID of the order document + court identifier.",
+      "attestorRef": "did:ais1:example-deployer-001"
+    },
+    {
+      "type": "regulator_directive",
+      "evidence": "Written direction of the supervising regulator. CID of the directive + regulator AIS-1 identity.",
+      "attestorRef": "did:ais1:example-deployer-001"
+    },
+    {
+      "type": "sanctions_match",
+      "evidence": "Addition of a participant or counterparty to a recognised sanctions list. List reference + match attestation by AIS-1-bonded screener.",
+      "attestorRef": "did:ais1:example-screener-001"
+    },
+    {
+      "type": "statutory_event",
+      "evidence": "Event statutorily defined as triggering suspension under the relevant settlement-finality regime. Oracle attestation + statutory citation.",
+      "attestorRef": "did:ais1:example-oracle-001"
+    }
+  ],
+  "issuer": {
+    "selfAttestation": {
+      "aisBondRef": "did:ais1:example-deployer-001",
+      "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "auditor": {
+      "aisBondRef": "did:ais1:example-auditor-001",
+      "reportCid": "bafybeic3vpx5ydgjyy3vkmiprr2bktpdcgmmgkj2zdsbm6ms27iuu4i7gu",
+      "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "legalOpinion": {
+      "counselAisBondRef": "did:ais1:example-counsel-001",
+      "opinionCid": "bafybeibcw6e2fcpf7zpkb37mglf5kfaqgcl2hd2gnxckxxcsbe4omcjg2u",
+      "jurisdiction": "XX",
+      "statutoryFinalityActRef": "Citation to the applicable settlement-finality statute in the relevant jurisdiction",
+      "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": {
+    "formalVerification": {
+      "tool": "Formal-verification tool",
+      "artefactCid": "bafybeib6jrkrl5jpu5emrgyvg3rs6n2cjwgwgrgppjyzlsh5pksy7epfei",
+      "propertiesProven": [
+        "deterministicSettlement",
+        "noBlockTimestampDependence",
+        "participantSymmetricRouting",
+        "noAdminModifiableExecutionState"
+      ]
+    },
+    "sourceReleaseCid": "bafybeihjf3kngfvqznb5jzvfu7uvgvqkihp4tcmt5jmrumiknxlqfjmwwq"
+  },
+  "issuedAt": "2026-07-15T00:00:00Z",
+  "expiresAt": "2027-07-15T00:00:00Z",
+  "anchor": {
+    "chain": "eip155:42161",
+    "txHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "anchorBlock": 0
+  }
+}
