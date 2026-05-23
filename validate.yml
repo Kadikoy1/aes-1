@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install jsonschema
+        run: pip install jsonschema
+
+      - name: Validate JSON Schema is well-formed (Draft 2020-12)
+        run: |
+          python3 -c "
+          import json, jsonschema
+          schema = json.load(open('schemas/aes-1-certificate.schema.json'))
+          jsonschema.Draft202012Validator.check_schema(schema)
+          print('Schema OK')
+          "
+
+      - name: Validate examples conform to schema
+        run: |
+          python3 -c "
+          import json, jsonschema, glob
+          schema = json.load(open('schemas/aes-1-certificate.schema.json'))
+          for path in sorted(glob.glob('examples/*.json')):
+              instance = json.load(open(path))
+              jsonschema.validate(instance=instance, schema=schema)
+              print(f'OK: {path}')
+          "
+
+      - name: Check all internal Markdown links resolve
+        run: |
+          python3 -c "
+          import re, sys
+          from pathlib import Path
+          ok = True
+          for md in Path('.').rglob('*.md'):
+              content = md.read_text()
+              for link in re.findall(r'\]\((\.\.?/[^)]+)\)', content):
+                  target = (md.parent / link).resolve()
+                  if not target.exists():
+                      print(f'BROKEN: {md} -> {link}')
+                      ok = False
+          sys.exit(0 if ok else 1)
+          "
